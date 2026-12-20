@@ -1,0 +1,62 @@
+# Local demo: Logstash reading a file that grows by one line per second, and
+# the exporter on http://localhost:9198/metrics. Build the image first: make docker
+name: logstash-exporter-demo
+
+services:
+  log-writer:
+    image: busybox:1.37
+    command: sh -c 'i=0; while true; do i=$$((i+1)); echo "$$(date -Iseconds) demo line $$i" >> /logs/demo.log; sleep 1; done'
+    init: true
+    volumes: [logs:/logs]
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:${LOGSTASH:-8.19.13}
+    environment:
+      LS_JAVA_OPTS: -Xms256m -Xmx256m
+    configs:
+      - source: settings
+        target: /usr/share/logstash/config/logstash.yml
+      - source: pipelines
+        target: /usr/share/logstash/config/pipelines.yml
+      - source: main
+        target: /usr/share/logstash/pipeline/main.conf
+      - source: pq
+        target: /usr/share/logstash/pipeline/pq.conf
+    volumes: [logs:/logs:ro]
+    ports: ["127.0.0.1:9600:9600"]
+
+  exporter:
+    image: logstash-exporter:dev
+    command: -logstash.endpoint http://logstash:9600 -logstash.timeout 5s
+    ports: ["127.0.0.1:9198:9198"]
+    read_only: true
+    cap_drop: [ALL]
+
+volumes:
+  logs:
+
+configs:
+  settings:
+    content: |
+      api.http.host: 0.0.0.0
+      api.http.port: 9600
+  pipelines:
+    content: |
+      - pipeline.id: main
+        path.config: /usr/share/logstash/pipeline/main.conf
+      - pipeline.id: pq
+        path.config: /usr/share/logstash/pipeline/pq.conf
+        queue.type: persisted
+        dead_letter_queue.enable: true
+  main:
+    content: |
+      input { file { id => "demo" path => "/logs/demo.log" start_position => "beginning" sincedb_path => "/dev/null" } }
+      filter {
+        grok { id => "parse" match => { "message" => "%{TIMESTAMP_ISO8601:ts} demo line %{NUMBER:n:int}" } }
+        if [message] =~ /0$$/ { drop { id => "drop_tens" } }
+      }
+      output { file { id => "out" path => "/tmp/main.out" } }
+  pq:
+    content: |
+      input { file { id => "demo_pq" path => "/logs/demo.log" start_position => "beginning" sincedb_path => "/dev/null" } }
+      output { file { id => "out_pq" path => "/tmp/pq.out" } }

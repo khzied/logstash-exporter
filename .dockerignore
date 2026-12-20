@@ -1,0 +1,9 @@
+*
+!go.mod
+!go.sum
+!main.go
+!LICENSE
+!scripts/licenses.sh
+!internal
+internal/**/testdata
+**/*_test.go
