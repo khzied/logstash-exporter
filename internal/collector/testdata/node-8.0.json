@@ -1,0 +1,72 @@
+{
+  "host": "193dd5db3f01",
+  "version": "8.0.1",
+  "http_address": "0.0.0.0:9600",
+  "id": "2bbdd3d2-2b0e-44f6-bcbb-66b00a0d51e5",
+  "name": "193dd5db3f01",
+  "ephemeral_id": "3250961c-ab6e-4356-aba8-1d95861a390a",
+  "status": "green",
+  "snapshot": false,
+  "pipeline": {
+    "workers": 10,
+    "batch_size": 125,
+    "batch_delay": 50
+  },
+  "pipelines": {
+    "main": {
+      "ephemeral_id": "d5fc75a4-29e6-4897-87fa-67ef6c7ccca1",
+      "hash": "3e4249e57cdf343fdba21ceeb6fa742b0abd53ce033eb7c6e39b43e7f64744bd",
+      "workers": 10,
+      "batch_size": 125,
+      "batch_delay": 50,
+      "config_reload_automatic": false,
+      "config_reload_interval": 3000000000,
+      "dead_letter_queue_enabled": false
+    },
+    "pq": {
+      "ephemeral_id": "42e8bcb8-ecfc-4bfc-a4af-24026f2e1f79",
+      "hash": "7131cb2b6c9d90b680b48be18b1696d5f7557f442c6c75aa1112b6fe63330fae",
+      "workers": 10,
+      "batch_size": 125,
+      "batch_delay": 50,
+      "config_reload_automatic": false,
+      "config_reload_interval": 3000000000,
+      "dead_letter_queue_enabled": true,
+      "dead_letter_queue_path": "/usr/share/logstash/data/dead_letter_queue/pq"
+    },
+    "nodlq": {
+      "ephemeral_id": "b354a7f9-fa9e-4b3b-82ea-c6ff20013064",
+      "hash": "d09a64ceea223740d010f11650e570fe2e9a1bfb403e7a0be3ed31cc7819f0db",
+      "workers": 1,
+      "batch_size": 10,
+      "batch_delay": 50,
+      "config_reload_automatic": false,
+      "config_reload_interval": 3000000000,
+      "dead_letter_queue_enabled": false
+    }
+  },
+  "os": {
+    "name": "Linux",
+    "arch": "aarch64",
+    "version": "7.2.12-orbstack-00394-gbecdd6130068",
+    "available_processors": 10
+  },
+  "jvm": {
+    "pid": 1,
+    "version": "11.0.13",
+    "vm_version": "11.0.13",
+    "vm_vendor": "Eclipse Adoptium",
+    "vm_name": "OpenJDK 64-Bit Server VM",
+    "start_time_in_millis": 1797804869773,
+    "mem": {
+      "heap_init_in_bytes": 402653184,
+      "heap_max_in_bytes": 389283840,
+      "non_heap_init_in_bytes": 7667712,
+      "non_heap_max_in_bytes": 0
+    },
+    "gc_collectors": [
+      "ParNew",
+      "ConcurrentMarkSweep"
+    ]
+  }
+}

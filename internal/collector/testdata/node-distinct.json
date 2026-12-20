@@ -1,0 +1,5 @@
+{
+  "host": "ls-1", "version": "9.6.0", "http_address": "0.0.0.0:9600", "id": "id-1", "name": "ls-1", "status": "green",
+  "os": {"name": "Linux", "arch": "amd64", "version": "6.8.0", "available_processors": 4},
+  "jvm": {"pid": 1, "version": "21.0.13", "vm_name": "OpenJDK 64-Bit Server VM", "vm_version": "21.0.13+11", "vm_vendor": "Eclipse Adoptium"}
+}

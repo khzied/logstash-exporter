@@ -1,0 +1,664 @@
+{
+  "host": "937c50dca76d",
+  "version": "9.6.0",
+  "http_address": "0.0.0.0:9600",
+  "id": "def8c09b-7d98-433d-adae-0675fdce9375",
+  "name": "937c50dca76d",
+  "ephemeral_id": "12c59361-ea8d-40e3-bf62-576842210a6a",
+  "snapshot": false,
+  "status": "green",
+  "pipeline": {
+    "workers": 10,
+    "batch_size": 125,
+    "batch_delay": 50
+  },
+  "jvm": {
+    "threads": {
+      "count": 91,
+      "peak_count": 91
+    },
+    "mem": {
+      "heap_used_percent": 41,
+      "heap_committed_in_bytes": 402653184,
+      "heap_max_in_bytes": 402653182,
+      "heap_used_in_bytes": 165675008,
+      "non_heap_used_in_bytes": 163126440,
+      "non_heap_committed_in_bytes": 184549376,
+      "pools": {
+        "old": {
+          "committed_in_bytes": 202375168,
+          "peak_used_in_bytes": 149946368,
+          "used_in_bytes": 148897792,
+          "peak_max_in_bytes": 402653184,
+          "max_in_bytes": 402653184
+        },
+        "young": {
+          "committed_in_bytes": 191889408,
+          "peak_used_in_bytes": 206569472,
+          "used_in_bytes": 8388608,
+          "peak_max_in_bytes": -1,
+          "max_in_bytes": -1
+        },
+        "survivor": {
+          "committed_in_bytes": 8388608,
+          "peak_used_in_bytes": 29360128,
+          "used_in_bytes": 8388608,
+          "peak_max_in_bytes": -1,
+          "max_in_bytes": -1
+        }
+      }
+    },
+    "gc": {
+      "collectors": {
+        "old": {
+          "collection_count": 0,
+          "collection_time_in_millis": 0
+        },
+        "young": {
+          "collection_count": 12,
+          "collection_time_in_millis": 114
+        }
+      }
+    },
+    "uptime_in_millis": 13412
+  },
+  "process": {
+    "open_file_descriptors": 108,
+    "peak_open_file_descriptors": 108,
+    "max_file_descriptors": 1048576,
+    "mem": {
+      "total_virtual_in_bytes": 7718289408
+    },
+    "cpu": {
+      "total_in_millis": 18890,
+      "percent": 1,
+      "load_average": {
+        "1m": 1.47,
+        "5m": 1.0,
+        "15m": 0.76
+      }
+    }
+  },
+  "events": {
+    "in": 440,
+    "filtered": 440,
+    "out": 420,
+    "duration_in_millis": 336,
+    "queue_push_duration_in_millis": 42
+  },
+  "flow": {
+    "input_throughput": {
+      "current": 38.23,
+      "lifetime": 40.31
+    },
+    "filter_throughput": {
+      "current": 41.07,
+      "lifetime": 38.49
+    },
+    "output_throughput": {
+      "current": 43.02,
+      "lifetime": 40.32
+    },
+    "queue_backpressure": {
+      "current": 0.002053,
+      "lifetime": 0.003849
+    },
+    "worker_concurrency": {
+      "current": 0.03276,
+      "lifetime": 0.03079
+    }
+  },
+  "pipelines": {
+    "nodlq": {
+      "events": {
+        "out": 0,
+        "filtered": 0,
+        "in": 0,
+        "duration_in_millis": 1,
+        "queue_push_duration_in_millis": 0
+      },
+      "flow": {
+        "queue_backpressure": {
+          "current": 0.0,
+          "lifetime": 0.0
+        },
+        "output_throughput": {
+          "current": 0.0,
+          "lifetime": 0.0
+        },
+        "worker_concurrency": {
+          "current": 0.00009818,
+          "lifetime": 0.00009431
+        },
+        "filter_throughput": {
+          "current": 0.0,
+          "lifetime": 0.0
+        },
+        "input_throughput": {
+          "current": 0.0,
+          "lifetime": 0.0
+        },
+        "worker_utilization": {
+          "current": 0.009818,
+          "lifetime": 0.009431
+        }
+      },
+      "plugins": {
+        "inputs": [
+          {
+            "id": "logs_nodlq",
+            "events": {
+              "out": 0,
+              "queue_push_duration_in_millis": 0
+            },
+            "name": "file",
+            "flow": {
+              "throughput": {
+                "current": 0.0,
+                "lifetime": 0.0
+              }
+            }
+          }
+        ],
+        "codecs": [
+          {
+            "id": "plain_684841c5-2e56-4dd1-897b-97889c2ea7ff",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "name": "plain",
+            "decode": {
+              "writes_in": 0,
+              "out": 0,
+              "duration_in_millis": 0
+            }
+          },
+          {
+            "id": "plain_8b80a51a-21b5-4106-800f-0ab3787a6a16",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "name": "plain",
+            "decode": {
+              "writes_in": 0,
+              "out": 0,
+              "duration_in_millis": 0
+            }
+          }
+        ],
+        "filters": [],
+        "outputs": [
+          {
+            "id": "es_nodlq",
+            "events": {
+              "out": 0,
+              "in": 0,
+              "duration_in_millis": 0
+            },
+            "name": "elasticsearch",
+            "flow": {
+              "worker_millis_per_event": {},
+              "worker_utilization": {
+                "current": 0.0,
+                "lifetime": 0.0
+              }
+            }
+          }
+        ]
+      },
+      "reloads": {
+        "failures": 0,
+        "successes": 0,
+        "last_error": null,
+        "last_success_timestamp": null,
+        "last_failure_timestamp": null
+      },
+      "queue": {
+        "type": "memory",
+        "events_count": 0,
+        "queue_size_in_bytes": 0,
+        "max_queue_size_in_bytes": 0
+      },
+      "pipeline": {
+        "workers": 1,
+        "batch_size": 10,
+        "batch_delay": 50
+      },
+      "batch": {
+        "event_count": {
+          "current": 0,
+          "average": {
+            "lifetime": 0
+          }
+        },
+        "byte_size": {
+          "current": 0,
+          "average": {
+            "lifetime": 0
+          },
+          "p50": {
+            "lifetime": 0
+          },
+          "p90": {
+            "lifetime": 0
+          },
+          "max": {
+            "lifetime": 0
+          }
+        }
+      },
+      "hash": "d09a64ceea223740d010f11650e570fe2e9a1bfb403e7a0be3ed31cc7819f0db",
+      "ephemeral_id": "0257dad0-ced2-4319-b4dc-8ad63ec84768"
+    },
+    "main": {
+      "events": {
+        "out": 180,
+        "filtered": 200,
+        "in": 200,
+        "duration_in_millis": 269,
+        "queue_push_duration_in_millis": 3
+      },
+      "flow": {
+        "queue_backpressure": {
+          "current": 0.0,
+          "lifetime": 0.0002829
+        },
+        "output_throughput": {
+          "current": 17.68,
+          "lifetime": 16.97
+        },
+        "worker_concurrency": {
+          "current": 0.02642,
+          "lifetime": 0.02537
+        },
+        "filter_throughput": {
+          "current": 19.64,
+          "lifetime": 18.86
+        },
+        "input_throughput": {
+          "current": 0.0,
+          "lifetime": 18.86
+        },
+        "worker_utilization": {
+          "current": 0.2642,
+          "lifetime": 0.2537
+        }
+      },
+      "plugins": {
+        "inputs": [
+          {
+            "id": "logs",
+            "events": {
+              "out": 200,
+              "queue_push_duration_in_millis": 2
+            },
+            "name": "file",
+            "flow": {
+              "throughput": {
+                "current": 0.0,
+                "lifetime": 18.86
+              }
+            }
+          }
+        ],
+        "codecs": [
+          {
+            "id": "plain_f2af55a0-0416-47c3-b8e4-100df2e2c621",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "name": "plain",
+            "decode": {
+              "writes_in": 0,
+              "out": 0,
+              "duration_in_millis": 0
+            }
+          },
+          {
+            "id": "json_lines_a4382f4b-3a83-44ae-9f47-3345803ab105",
+            "encode": {
+              "writes_in": 180,
+              "duration_in_millis": 16
+            },
+            "name": "json_lines",
+            "decode": {
+              "writes_in": 0,
+              "out": 0,
+              "duration_in_millis": 0
+            }
+          }
+        ],
+        "filters": [
+          {
+            "id": "parse",
+            "events": {
+              "out": 200,
+              "in": 200,
+              "duration_in_millis": 189
+            },
+            "failures": 0,
+            "name": "grok",
+            "flow": {
+              "worker_millis_per_event": {
+                "current": 0.945,
+                "lifetime": 0.945
+              },
+              "worker_utilization": {
+                "current": 0.1857,
+                "lifetime": 0.1783
+              }
+            },
+            "patterns_per_field": {
+              "message": 1
+            },
+            "matches": 200
+          },
+          {
+            "id": "drop_tens",
+            "events": {
+              "out": 0,
+              "in": 20,
+              "duration_in_millis": 2
+            },
+            "name": "drop",
+            "flow": {
+              "worker_millis_per_event": {
+                "current": 0.1,
+                "lifetime": 0.1
+              },
+              "worker_utilization": {
+                "current": 0.001965,
+                "lifetime": 0.001886
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out",
+            "events": {
+              "out": 180,
+              "in": 180,
+              "duration_in_millis": 76
+            },
+            "name": "file",
+            "flow": {
+              "worker_millis_per_event": {
+                "current": 0.4222,
+                "lifetime": 0.4222
+              },
+              "worker_utilization": {
+                "current": 0.07466,
+                "lifetime": 0.07169
+              }
+            }
+          }
+        ]
+      },
+      "reloads": {
+        "failures": 0,
+        "successes": 0,
+        "last_error": null,
+        "last_success_timestamp": null,
+        "last_failure_timestamp": null
+      },
+      "queue": {
+        "type": "memory",
+        "events_count": 0,
+        "queue_size_in_bytes": 0,
+        "max_queue_size_in_bytes": 0
+      },
+      "pipeline": {
+        "workers": 10,
+        "batch_size": 125,
+        "batch_delay": 50
+      },
+      "batch": {
+        "event_count": {
+          "current": 0,
+          "average": {
+            "lifetime": 0
+          }
+        },
+        "byte_size": {
+          "current": 0,
+          "average": {
+            "lifetime": 0
+          },
+          "p50": {
+            "lifetime": 0
+          },
+          "p90": {
+            "lifetime": 0
+          },
+          "max": {
+            "lifetime": 0
+          }
+        }
+      },
+      "hash": "3e4249e57cdf343fdba21ceeb6fa742b0abd53ce033eb7c6e39b43e7f64744bd",
+      "ephemeral_id": "9ae5c84c-051c-4e16-b056-4cc7fd97439a"
+    },
+    "pq": {
+      "events": {
+        "out": 240,
+        "filtered": 240,
+        "in": 240,
+        "duration_in_millis": 65,
+        "queue_push_duration_in_millis": 38
+      },
+      "flow": {
+        "queue_backpressure": {
+          "current": 0.0001965,
+          "lifetime": 0.003587
+        },
+        "queue_persisted_growth_bytes": {
+          "current": 8031.0,
+          "lifetime": 8031.0
+        },
+        "output_throughput": {
+          "current": 23.59,
+          "lifetime": 22.65
+        },
+        "queue_persisted_growth_events": {
+          "current": 0.0,
+          "lifetime": 0.0
+        },
+        "worker_concurrency": {
+          "current": 0.006389,
+          "lifetime": 0.006135
+        },
+        "filter_throughput": {
+          "current": 23.59,
+          "lifetime": 22.65
+        },
+        "input_throughput": {
+          "current": 0.1966,
+          "lifetime": 22.65
+        },
+        "worker_utilization": {
+          "current": 0.06389,
+          "lifetime": 0.06135
+        }
+      },
+      "plugins": {
+        "inputs": [
+          {
+            "id": "logs_pq",
+            "events": {
+              "out": 240,
+              "queue_push_duration_in_millis": 37
+            },
+            "name": "file",
+            "flow": {
+              "throughput": {
+                "current": 0.09829,
+                "lifetime": 22.65
+              }
+            }
+          }
+        ],
+        "codecs": [
+          {
+            "id": "plain_6222211b-c6c9-4051-a40b-217815bd7825",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "name": "plain",
+            "decode": {
+              "writes_in": 0,
+              "out": 0,
+              "duration_in_millis": 0
+            }
+          },
+          {
+            "id": "plain_c08f524f-ffa2-46e0-b8a6-f505acb398f3",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "name": "plain",
+            "decode": {
+              "writes_in": 0,
+              "out": 0,
+              "duration_in_millis": 0
+            }
+          }
+        ],
+        "filters": [],
+        "outputs": [
+          {
+            "id": "es",
+            "documents": {
+              "successes": 240
+            },
+            "events": {
+              "out": 240,
+              "in": 240,
+              "duration_in_millis": 64
+            },
+            "name": "elasticsearch",
+            "flow": {
+              "worker_millis_per_event": {
+                "current": 0.2667,
+                "lifetime": 0.2667
+              },
+              "worker_utilization": {
+                "current": 0.06291,
+                "lifetime": 0.06041
+              }
+            },
+            "bulk_requests": {
+              "responses": {
+                "200": 2
+              },
+              "successes": 2
+            }
+          }
+        ]
+      },
+      "reloads": {
+        "failures": 0,
+        "successes": 0,
+        "last_error": null,
+        "last_success_timestamp": null,
+        "last_failure_timestamp": null
+      },
+      "queue": {
+        "data": {
+          "storage_type": "overlay",
+          "free_space_in_bytes": 117061562368,
+          "path": "/usr/share/logstash/data/queue/pq"
+        },
+        "capacity": {
+          "max_queue_size_in_bytes": 67108864,
+          "max_unread_events": 0,
+          "page_capacity_in_bytes": 67108864,
+          "queue_size_in_bytes": 81730
+        },
+        "events": 0,
+        "compression": {
+          "decode": {
+            "ratio": {
+              "lifetime": 1.0
+            },
+            "spend": {
+              "lifetime": 0.0
+            }
+          }
+        },
+        "type": "persisted",
+        "events_count": 0,
+        "queue_size_in_bytes": 81730,
+        "max_queue_size_in_bytes": 67108864
+      },
+      "pipeline": {
+        "workers": 10,
+        "batch_size": 125,
+        "batch_delay": 50
+      },
+      "batch": {
+        "event_count": {
+          "current": 0,
+          "average": {
+            "lifetime": 0
+          }
+        },
+        "byte_size": {
+          "current": 0,
+          "average": {
+            "lifetime": 0
+          },
+          "p50": {
+            "lifetime": 0
+          },
+          "p90": {
+            "lifetime": 0
+          },
+          "max": {
+            "lifetime": 0
+          }
+        }
+      },
+      "dead_letter_queue": {
+        "max_queue_size_in_bytes": 1073741824,
+        "storage_policy": "drop_newer",
+        "last_error": "no errors",
+        "queue_size_in_bytes": 1,
+        "dropped_events": 0,
+        "expired_events": 0
+      },
+      "hash": "7131cb2b6c9d90b680b48be18b1696d5f7557f442c6c75aa1112b6fe63330fae",
+      "ephemeral_id": "aa11c0ca-47bf-4d1d-8902-e7ae98cb993d"
+    }
+  },
+  "reloads": {
+    "failures": 0,
+    "successes": 0
+  },
+  "os": {
+    "cgroup": {
+      "cpu": {
+        "cfs_quota_micros": -1,
+        "cfs_period_micros": 100000,
+        "stat": {
+          "number_of_times_throttled": 0,
+          "number_of_elapsed_periods": 0,
+          "time_throttled_nanos": 0
+        },
+        "control_group": "/"
+      },
+      "cpuacct": {
+        "control_group": "/",
+        "usage_nanos": 18977586000
+      }
+    }
+  },
+  "queue": {
+    "events_count": 0
+  }
+}

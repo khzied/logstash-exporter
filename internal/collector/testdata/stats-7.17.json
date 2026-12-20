@@ -1,0 +1,375 @@
+{
+  "host": "2a995f7d1c1c",
+  "version": "7.17.29",
+  "http_address": "0.0.0.0:9600",
+  "id": "32b45a34-cd98-4c4f-b719-db0fcd17f60e",
+  "name": "2a995f7d1c1c",
+  "ephemeral_id": "1614f890-f601-45be-aaea-52db9a059814",
+  "status": "green",
+  "snapshot": false,
+  "pipeline": {
+    "workers": 10,
+    "batch_size": 125,
+    "batch_delay": 50
+  },
+  "jvm": {
+    "threads": {
+      "count": 88,
+      "peak_count": 88
+    },
+    "mem": {
+      "heap_used_percent": 54,
+      "heap_committed_in_bytes": 389283840,
+      "heap_max_in_bytes": 389283840,
+      "heap_used_in_bytes": 212407080,
+      "non_heap_used_in_bytes": 178866720,
+      "non_heap_committed_in_bytes": 204218368,
+      "pools": {
+        "survivor": {
+          "max_in_bytes": 13369344,
+          "used_in_bytes": 8306560,
+          "peak_max_in_bytes": 13369344,
+          "committed_in_bytes": 13369344,
+          "peak_used_in_bytes": 13369344
+        },
+        "young": {
+          "max_in_bytes": 107479040,
+          "used_in_bytes": 50081792,
+          "peak_max_in_bytes": 107479040,
+          "committed_in_bytes": 107479040,
+          "peak_used_in_bytes": 107479040
+        },
+        "old": {
+          "max_in_bytes": 268435456,
+          "used_in_bytes": 154018728,
+          "peak_max_in_bytes": 268435456,
+          "committed_in_bytes": 268435456,
+          "peak_used_in_bytes": 154018728
+        }
+      }
+    },
+    "gc": {
+      "collectors": {
+        "young": {
+          "collection_time_in_millis": 300,
+          "collection_count": 23
+        },
+        "old": {
+          "collection_time_in_millis": 868,
+          "collection_count": 8
+        }
+      }
+    },
+    "uptime_in_millis": 14776
+  },
+  "process": {
+    "open_file_descriptors": 107,
+    "peak_open_file_descriptors": 107,
+    "max_file_descriptors": 1048576,
+    "mem": {
+      "total_virtual_in_bytes": 7656017920
+    },
+    "cpu": {
+      "total_in_millis": 26890,
+      "percent": 0,
+      "load_average": {
+        "1m": 2.13,
+        "5m": 1.44,
+        "15m": 0.96
+      }
+    }
+  },
+  "events": {
+    "in": 440,
+    "filtered": 440,
+    "out": 420,
+    "duration_in_millis": 399,
+    "queue_push_duration_in_millis": 27
+  },
+  "pipelines": {
+    "pq": {
+      "events": {
+        "in": 240,
+        "out": 240,
+        "filtered": 240,
+        "queue_push_duration_in_millis": 27,
+        "duration_in_millis": 61
+      },
+      "plugins": {
+        "inputs": [
+          {
+            "id": "logs_pq",
+            "name": "file",
+            "events": {
+              "out": 240,
+              "queue_push_duration_in_millis": 27
+            }
+          }
+        ],
+        "codecs": [
+          {
+            "id": "plain_9759ebd5-0295-45a6-b978-d6abde9e7f38",
+            "name": "plain",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "decode": {
+              "out": 0,
+              "writes_in": 0,
+              "duration_in_millis": 0
+            }
+          },
+          {
+            "id": "plain_af22ac68-c870-466d-acfd-32d758831156",
+            "name": "plain",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "decode": {
+              "out": 0,
+              "writes_in": 0,
+              "duration_in_millis": 0
+            }
+          }
+        ],
+        "filters": [],
+        "outputs": [
+          {
+            "id": "es",
+            "bulk_requests": {
+              "successes": 2,
+              "responses": {
+                "200": 2
+              }
+            },
+            "name": "elasticsearch",
+            "events": {
+              "in": 240,
+              "out": 240,
+              "duration_in_millis": 55
+            },
+            "documents": {
+              "successes": 240
+            }
+          }
+        ]
+      },
+      "reloads": {
+        "last_success_timestamp": null,
+        "successes": 0,
+        "last_error": null,
+        "failures": 0,
+        "last_failure_timestamp": null
+      },
+      "queue": {
+        "type": "persisted",
+        "data": {
+          "storage_type": "overlay",
+          "path": "/usr/share/logstash/data/queue/pq",
+          "free_space_in_bytes": 113783926784
+        },
+        "events": 0,
+        "capacity": {
+          "queue_size_in_bytes": 92773,
+          "max_queue_size_in_bytes": 67108864,
+          "page_capacity_in_bytes": 67108864,
+          "max_unread_events": 0
+        },
+        "events_count": 0,
+        "queue_size_in_bytes": 92773,
+        "max_queue_size_in_bytes": 67108864
+      },
+      "dead_letter_queue": {
+        "queue_size_in_bytes": 1
+      },
+      "hash": "7131cb2b6c9d90b680b48be18b1696d5f7557f442c6c75aa1112b6fe63330fae",
+      "ephemeral_id": "692f1851-5c19-49f3-980f-f9a4d3cbca13"
+    },
+    "nodlq": {
+      "events": {
+        "in": 0,
+        "out": 0,
+        "filtered": 0,
+        "queue_push_duration_in_millis": 0,
+        "duration_in_millis": 0
+      },
+      "plugins": {
+        "inputs": [
+          {
+            "id": "logs_nodlq",
+            "name": "file",
+            "events": {
+              "out": 0,
+              "queue_push_duration_in_millis": 0
+            }
+          }
+        ],
+        "codecs": [
+          {
+            "id": "plain_60efda79-0110-407f-9d3f-c6922650cfa0",
+            "name": "plain",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "decode": {
+              "out": 0,
+              "writes_in": 0,
+              "duration_in_millis": 0
+            }
+          },
+          {
+            "id": "plain_f16e2b07-a8a0-441d-a6b0-9a8f0a250459",
+            "name": "plain",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "decode": {
+              "out": 0,
+              "writes_in": 0,
+              "duration_in_millis": 0
+            }
+          }
+        ],
+        "filters": [],
+        "outputs": [
+          {
+            "id": "es_nodlq",
+            "name": "elasticsearch",
+            "events": {
+              "in": 0,
+              "out": 0,
+              "duration_in_millis": 20
+            }
+          }
+        ]
+      },
+      "reloads": {
+        "last_success_timestamp": null,
+        "successes": 0,
+        "last_error": null,
+        "failures": 0,
+        "last_failure_timestamp": null
+      },
+      "queue": {
+        "type": "memory",
+        "events_count": 0,
+        "queue_size_in_bytes": 0,
+        "max_queue_size_in_bytes": 0
+      },
+      "hash": "d09a64ceea223740d010f11650e570fe2e9a1bfb403e7a0be3ed31cc7819f0db",
+      "ephemeral_id": "b0294e59-9ba8-4ea1-bec8-3a69f53c6f7c"
+    },
+    "main": {
+      "events": {
+        "in": 200,
+        "out": 180,
+        "filtered": 200,
+        "queue_push_duration_in_millis": 0,
+        "duration_in_millis": 338
+      },
+      "plugins": {
+        "inputs": [
+          {
+            "id": "logs",
+            "name": "file",
+            "events": {
+              "out": 200,
+              "queue_push_duration_in_millis": 0
+            }
+          }
+        ],
+        "codecs": [
+          {
+            "id": "json_lines_da895f10-e83c-4192-84f4-bc5c69b08423",
+            "name": "json_lines",
+            "encode": {
+              "writes_in": 180,
+              "duration_in_millis": 8
+            },
+            "decode": {
+              "out": 0,
+              "writes_in": 0,
+              "duration_in_millis": 0
+            }
+          },
+          {
+            "id": "plain_5ef22f4f-c236-4bbe-9df5-c996b96b8c00",
+            "name": "plain",
+            "encode": {
+              "writes_in": 0,
+              "duration_in_millis": 0
+            },
+            "decode": {
+              "out": 0,
+              "writes_in": 0,
+              "duration_in_millis": 0
+            }
+          }
+        ],
+        "filters": [
+          {
+            "id": "parse",
+            "matches": 200,
+            "events": {
+              "in": 200,
+              "out": 200,
+              "duration_in_millis": 186
+            },
+            "name": "grok",
+            "patterns_per_field": {
+              "message": 1
+            },
+            "failures": 0
+          },
+          {
+            "id": "drop_tens",
+            "events": {
+              "in": 20,
+              "out": 0,
+              "duration_in_millis": 4
+            },
+            "name": "drop"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out",
+            "name": "file",
+            "events": {
+              "in": 180,
+              "out": 180,
+              "duration_in_millis": 150
+            }
+          }
+        ]
+      },
+      "reloads": {
+        "last_success_timestamp": null,
+        "successes": 0,
+        "last_error": null,
+        "failures": 0,
+        "last_failure_timestamp": null
+      },
+      "queue": {
+        "type": "memory",
+        "events_count": 0,
+        "queue_size_in_bytes": 0,
+        "max_queue_size_in_bytes": 0
+      },
+      "hash": "3e4249e57cdf343fdba21ceeb6fa742b0abd53ce033eb7c6e39b43e7f64744bd",
+      "ephemeral_id": "330da835-7f05-4bb6-aa48-85d3dd3dab58"
+    }
+  },
+  "reloads": {
+    "successes": 0,
+    "failures": 0
+  },
+  "os": {},
+  "queue": {
+    "events_count": 0
+  }
+}

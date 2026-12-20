@@ -1,0 +1,174 @@
+# HELP logstash_up Whether the last scrape could read Logstash (1) or not (0).
+# TYPE logstash_up gauge
+logstash_up 1
+# HELP logstash_info_node A metric with a constant '1' value labeled by Logstash version.
+# TYPE logstash_info_node counter
+logstash_info_node{version="9.6.0"} 1
+# HELP logstash_info_os A metric with a constant '1' value labeled by name, arch, version and available_processors to the OS running Logstash.
+# TYPE logstash_info_os counter
+logstash_info_os{arch="amd64",available_processors="4",name="Linux",version="6.8.0"} 1
+# HELP logstash_info_jvm A metric with a constant '1' value labeled by name, version and vendor of the JVM running Logstash.
+# TYPE logstash_info_jvm counter
+logstash_info_jvm{name="OpenJDK 64-Bit Server VM",vendor="Eclipse Adoptium",version="21.0.13+11"} 1
+# HELP logstash_node_jvm_threads_count jvm_threads_count
+# TYPE logstash_node_jvm_threads_count gauge
+logstash_node_jvm_threads_count 101
+# HELP logstash_node_jvm_threads_peak_count jvm_threads_peak_count
+# TYPE logstash_node_jvm_threads_peak_count gauge
+logstash_node_jvm_threads_peak_count 102
+# HELP logstash_node_mem_heap_used_bytes mem_heap_used_bytes
+# TYPE logstash_node_mem_heap_used_bytes gauge
+logstash_node_mem_heap_used_bytes 103
+# HELP logstash_node_mem_heap_committed_bytes mem_heap_committed_bytes
+# TYPE logstash_node_mem_heap_committed_bytes gauge
+logstash_node_mem_heap_committed_bytes 104
+# HELP logstash_node_mem_heap_max_bytes mem_heap_max_bytes
+# TYPE logstash_node_mem_heap_max_bytes gauge
+logstash_node_mem_heap_max_bytes 105
+# HELP logstash_node_mem_nonheap_used_bytes mem_nonheap_used_bytes
+# TYPE logstash_node_mem_nonheap_used_bytes gauge
+logstash_node_mem_nonheap_used_bytes 106
+# HELP logstash_node_mem_nonheap_committed_bytes mem_nonheap_committed_bytes
+# TYPE logstash_node_mem_nonheap_committed_bytes gauge
+logstash_node_mem_nonheap_committed_bytes 107
+# HELP logstash_node_mem_pool_peak_used_bytes mem_pool_peak_used_bytes
+# TYPE logstash_node_mem_pool_peak_used_bytes gauge
+logstash_node_mem_pool_peak_used_bytes{pool="old"} 111
+logstash_node_mem_pool_peak_used_bytes{pool="young"} 121
+logstash_node_mem_pool_peak_used_bytes{pool="survivor"} 131
+# HELP logstash_node_mem_pool_used_bytes mem_pool_used_bytes
+# TYPE logstash_node_mem_pool_used_bytes gauge
+logstash_node_mem_pool_used_bytes{pool="old"} 112
+logstash_node_mem_pool_used_bytes{pool="young"} 122
+logstash_node_mem_pool_used_bytes{pool="survivor"} 132
+# HELP logstash_node_mem_pool_peak_max_bytes mem_pool_peak_max_bytes
+# TYPE logstash_node_mem_pool_peak_max_bytes gauge
+logstash_node_mem_pool_peak_max_bytes{pool="old"} 113
+logstash_node_mem_pool_peak_max_bytes{pool="young"} 123
+logstash_node_mem_pool_peak_max_bytes{pool="survivor"} 133
+# HELP logstash_node_mem_pool_max_bytes mem_pool_max_bytes
+# TYPE logstash_node_mem_pool_max_bytes gauge
+logstash_node_mem_pool_max_bytes{pool="old"} 114
+logstash_node_mem_pool_max_bytes{pool="young"} 124
+logstash_node_mem_pool_max_bytes{pool="survivor"} 134
+# HELP logstash_node_mem_pool_committed_bytes mem_pool_committed_bytes
+# TYPE logstash_node_mem_pool_committed_bytes gauge
+logstash_node_mem_pool_committed_bytes{pool="old"} 115
+logstash_node_mem_pool_committed_bytes{pool="young"} 125
+logstash_node_mem_pool_committed_bytes{pool="survivor"} 135
+# HELP logstash_node_gc_collection_duration_seconds_total gc_collection_duration_seconds_total
+# TYPE logstash_node_gc_collection_duration_seconds_total counter
+logstash_node_gc_collection_duration_seconds_total{collector="old"} 1.41
+logstash_node_gc_collection_duration_seconds_total{collector="young"} 1.43
+# HELP logstash_node_gc_collection_total gc_collection_total
+# TYPE logstash_node_gc_collection_total gauge
+logstash_node_gc_collection_total{collector="old"} 142
+logstash_node_gc_collection_total{collector="young"} 144
+# HELP logstash_node_process_open_filedescriptors process_open_filedescriptors
+# TYPE logstash_node_process_open_filedescriptors gauge
+logstash_node_process_open_filedescriptors 151
+# HELP logstash_node_process_max_filedescriptors process_max_filedescriptors
+# TYPE logstash_node_process_max_filedescriptors gauge
+logstash_node_process_max_filedescriptors 152
+# HELP logstash_node_process_mem_total_virtual_bytes process_mem_total_virtual_bytes
+# TYPE logstash_node_process_mem_total_virtual_bytes gauge
+logstash_node_process_mem_total_virtual_bytes 153
+# HELP logstash_node_process_cpu_total_seconds_total process_cpu_total_seconds_total
+# TYPE logstash_node_process_cpu_total_seconds_total counter
+logstash_node_process_cpu_total_seconds_total 1.54
+# HELP logstash_node_pipeline_duration_seconds_total pipeline_duration_seconds_total
+# TYPE logstash_node_pipeline_duration_seconds_total counter
+logstash_node_pipeline_duration_seconds_total{pipeline="main"} 2.04
+logstash_node_pipeline_duration_seconds_total{pipeline="memq"} 3.04
+# HELP logstash_node_pipeline_events_in_total pipeline_events_in_total
+# TYPE logstash_node_pipeline_events_in_total counter
+logstash_node_pipeline_events_in_total{pipeline="main"} 201
+logstash_node_pipeline_events_in_total{pipeline="memq"} 301
+# HELP logstash_node_pipeline_events_filtered_total pipeline_events_filtered_total
+# TYPE logstash_node_pipeline_events_filtered_total counter
+logstash_node_pipeline_events_filtered_total{pipeline="main"} 202
+logstash_node_pipeline_events_filtered_total{pipeline="memq"} 302
+# HELP logstash_node_pipeline_events_out_total pipeline_events_out_total
+# TYPE logstash_node_pipeline_events_out_total counter
+logstash_node_pipeline_events_out_total{pipeline="main"} 203
+logstash_node_pipeline_events_out_total{pipeline="memq"} 303
+# HELP logstash_node_plugin_duration_seconds_total plugin_duration_seconds
+# TYPE logstash_node_plugin_duration_seconds_total counter
+logstash_node_plugin_duration_seconds_total{pipeline="main",plugin="grok",plugin_id="f1",plugin_type="filter"} 2.23
+logstash_node_plugin_duration_seconds_total{pipeline="main",plugin="drop",plugin_id="f2",plugin_type="filter"} 2.33
+logstash_node_plugin_duration_seconds_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output"} 2.43
+# HELP logstash_node_plugin_events_in_total plugin_events_in
+# TYPE logstash_node_plugin_events_in_total counter
+logstash_node_plugin_events_in_total{pipeline="main",plugin="grok",plugin_id="f1",plugin_type="filter"} 221
+logstash_node_plugin_events_in_total{pipeline="main",plugin="drop",plugin_id="f2",plugin_type="filter"} 231
+logstash_node_plugin_events_in_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output"} 241
+logstash_node_plugin_events_in_total{pipeline="memq",plugin="stdout",plugin_id="o2",plugin_type="output"} 311
+# HELP logstash_node_plugin_events_out_total plugin_events_out
+# TYPE logstash_node_plugin_events_out_total counter
+logstash_node_plugin_events_out_total{pipeline="main",plugin="beats",plugin_id="in1",plugin_type="input"} 211
+logstash_node_plugin_events_out_total{pipeline="main",plugin="grok",plugin_id="f1",plugin_type="filter"} 222
+logstash_node_plugin_events_out_total{pipeline="main",plugin="drop",plugin_id="f2",plugin_type="filter"} 232
+logstash_node_plugin_events_out_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output"} 242
+logstash_node_plugin_events_out_total{pipeline="memq",plugin="stdout",plugin_id="o2",plugin_type="output"} 312
+# HELP logstash_node_plugin_matches_total plugin_matches
+# TYPE logstash_node_plugin_matches_total counter
+logstash_node_plugin_matches_total{pipeline="main",plugin="grok",plugin_id="f1",plugin_type="filter"} 224
+# HELP logstash_node_plugin_failures_total plugin_failures
+# TYPE logstash_node_plugin_failures_total counter
+logstash_node_plugin_failures_total{pipeline="main",plugin="grok",plugin_id="f1",plugin_type="filter"} 225
+# HELP logstash_node_queue_events queue_events
+# TYPE logstash_node_queue_events counter
+logstash_node_queue_events{pipeline="main"} 271
+# HELP logstash_node_queue_page_capacity_bytes queue_page_capacity_bytes
+# TYPE logstash_node_queue_page_capacity_bytes counter
+logstash_node_queue_page_capacity_bytes{pipeline="main"} 272
+# HELP logstash_node_queue_max_size_bytes queue_max_size_bytes
+# TYPE logstash_node_queue_max_size_bytes counter
+logstash_node_queue_max_size_bytes{pipeline="main"} 273
+# HELP logstash_node_queue_max_unread_events queue_max_unread_events
+# TYPE logstash_node_queue_max_unread_events counter
+logstash_node_queue_max_unread_events{pipeline="main"} 274
+# HELP logstash_node_dead_letter_queue_size_bytes dead_letter_queue_size_bytes
+# TYPE logstash_node_dead_letter_queue_size_bytes gauge
+logstash_node_dead_letter_queue_size_bytes{pipeline="main"} 281
+# HELP logstash_node_pipeline_queue_push_duration_seconds_total Time inputs spent pushing events into the queue. It grows fast when the queue is full.
+# TYPE logstash_node_pipeline_queue_push_duration_seconds_total counter
+logstash_node_pipeline_queue_push_duration_seconds_total{pipeline="main"} 2.05
+# HELP logstash_node_pipeline_reloads_total Pipeline loads and reloads, by result. A pipeline that fails to start counts one failure.
+# TYPE logstash_node_pipeline_reloads_total counter
+logstash_node_pipeline_reloads_total{pipeline="main",result="success"} 261
+logstash_node_pipeline_reloads_total{pipeline="main",result="failure"} 262
+logstash_node_pipeline_reloads_total{pipeline="memq",result="success"} 321
+logstash_node_pipeline_reloads_total{pipeline="memq",result="failure"} 322
+logstash_node_pipeline_reloads_total{pipeline="broken",result="success"} 0
+logstash_node_pipeline_reloads_total{pipeline="broken",result="failure"} 1
+# HELP logstash_node_pipeline_flow Current value of a Logstash flow metric (Logstash 8.5 and later), such as worker_utilization or queue_backpressure.
+# TYPE logstash_node_pipeline_flow gauge
+logstash_node_pipeline_flow{flow="queue_backpressure",pipeline="main"} 0.207
+logstash_node_pipeline_flow{flow="worker_utilization",pipeline="main"} 20.6
+# HELP logstash_node_queue_size_bytes Size on disk of the persisted queue. Compare it with logstash_node_queue_max_size_bytes.
+# TYPE logstash_node_queue_size_bytes gauge
+logstash_node_queue_size_bytes{pipeline="main"} 275
+# HELP logstash_node_dead_letter_queue_max_size_bytes Maximum size of the dead letter queue.
+# TYPE logstash_node_dead_letter_queue_max_size_bytes gauge
+logstash_node_dead_letter_queue_max_size_bytes{pipeline="main"} 282
+# HELP logstash_node_dead_letter_queue_dropped_events_total Events that could not be written to the full dead letter queue, and are lost.
+# TYPE logstash_node_dead_letter_queue_dropped_events_total counter
+logstash_node_dead_letter_queue_dropped_events_total{pipeline="main"} 283
+# HELP logstash_node_dead_letter_queue_expired_events_total Events removed from the dead letter queue because they were older than its retention.
+# TYPE logstash_node_dead_letter_queue_expired_events_total counter
+logstash_node_dead_letter_queue_expired_events_total{pipeline="main"} 284
+# HELP logstash_node_plugin_documents_total Documents handled by an elasticsearch output, by result: successes, non_retryable_failures, dlq_routed.
+# TYPE logstash_node_plugin_documents_total counter
+logstash_node_plugin_documents_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output",result="successes"} 244
+logstash_node_plugin_documents_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output",result="non_retryable_failures"} 245
+logstash_node_plugin_documents_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output",result="dlq_routed"} 246
+# HELP logstash_node_plugin_bulk_requests_total Bulk requests sent by an elasticsearch output, by result: successes, with_errors (some documents refused), failures (whole request failed).
+# TYPE logstash_node_plugin_bulk_requests_total counter
+logstash_node_plugin_bulk_requests_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output",result="successes"} 247
+logstash_node_plugin_bulk_requests_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output",result="with_errors"} 248
+logstash_node_plugin_bulk_requests_total{pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output",result="failures"} 249
+# HELP logstash_node_plugin_bulk_responses_total Bulk requests sent by an elasticsearch output, by HTTP status of the reply. 429 means Elasticsearch is overloaded.
+# TYPE logstash_node_plugin_bulk_responses_total counter
+logstash_node_plugin_bulk_responses_total{code="200",pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output"} 250
+logstash_node_plugin_bulk_responses_total{code="429",pipeline="main",plugin="elasticsearch",plugin_id="o1",plugin_type="output"} 251

@@ -1,0 +1,79 @@
+{
+  "host": "ls-1", "version": "9.6.0", "status": "green",
+  "jvm": {
+    "threads": {"count": 101, "peak_count": 102},
+    "mem": {
+      "heap_used_percent": 9999,
+      "heap_used_in_bytes": 103, "heap_committed_in_bytes": 104, "heap_max_in_bytes": 105,
+      "non_heap_used_in_bytes": 106, "non_heap_committed_in_bytes": 107,
+      "pools": {
+        "old":      {"peak_used_in_bytes": 111, "used_in_bytes": 112, "peak_max_in_bytes": 113, "max_in_bytes": 114, "committed_in_bytes": 115},
+        "young":    {"peak_used_in_bytes": 121, "used_in_bytes": 122, "peak_max_in_bytes": 123, "max_in_bytes": 124, "committed_in_bytes": 125},
+        "survivor": {"peak_used_in_bytes": 131, "used_in_bytes": 132, "peak_max_in_bytes": 133, "max_in_bytes": 134, "committed_in_bytes": 135}
+      }
+    },
+    "gc": {"collectors": {
+      "old":   {"collection_time_in_millis": 1410, "collection_count": 142},
+      "young": {"collection_time_in_millis": 1430, "collection_count": 144}
+    }},
+    "uptime_in_millis": 9999
+  },
+  "process": {
+    "open_file_descriptors": 151, "peak_open_file_descriptors": 9999, "max_file_descriptors": 152,
+    "mem": {"total_virtual_in_bytes": 153},
+    "cpu": {"total_in_millis": 1540, "percent": 9999}
+  },
+  "events": {"in": 9999, "filtered": 9999, "out": 9999, "duration_in_millis": 9999},
+  "pipelines": {
+    "main": {
+      "events": {"in": 201, "filtered": 202, "out": 203, "duration_in_millis": 2040, "queue_push_duration_in_millis": 2050},
+      "flow": {
+        "worker_utilization": {"current": 20.6, "last_1_minute": 9999, "lifetime": 9999},
+        "queue_backpressure": {"current": 0.207, "lifetime": 9999},
+        "input_throughput": {"lifetime": 9999},
+        "future_flow": "not an object"
+      },
+      "plugins": {
+        "inputs": [
+          {"id": "in1", "name": "beats", "events": {"out": 211, "queue_push_duration_in_millis": 9999}}
+        ],
+        "codecs": [
+          {"id": "codec1", "name": "plain", "encode": {"duration_in_millis": 9999}}
+        ],
+        "filters": [
+          {"id": "f1", "name": "grok", "events": {"in": 221, "out": 222, "duration_in_millis": 2230}, "matches": 224, "failures": 225,
+           "patterns_per_field": {"message": 1}},
+          {"id": "f2", "name": "drop", "events": {"in": 231, "out": 232, "duration_in_millis": 2330}}
+        ],
+        "outputs": [
+          {"id": "o1", "name": "elasticsearch", "events": {"in": 241, "out": 242, "duration_in_millis": 2430},
+           "documents": {"successes": 244, "non_retryable_failures": 245, "dlq_routed": 246},
+           "bulk_requests": {"successes": 247, "with_errors": 248, "failures": 249, "responses": {"200": 250, "429": 251}}}
+        ]
+      },
+      "reloads": {"successes": 261, "failures": 262, "last_error": null},
+      "queue": {
+        "type": "persisted", "events": 271, "events_count": 9999,
+        "capacity": {"page_capacity_in_bytes": 272, "max_queue_size_in_bytes": 273, "max_unread_events": 274, "queue_size_in_bytes": 9999},
+        "queue_size_in_bytes": 275, "max_queue_size_in_bytes": 9999,
+        "data": {"path": "/q", "free_space_in_bytes": 9999, "storage_type": "ext4"}
+      },
+      "dead_letter_queue": {"queue_size_in_bytes": 281, "max_queue_size_in_bytes": 282, "dropped_events": 283, "expired_events": 284,
+                            "storage_policy": "drop_newer", "last_error": "no errors"}
+    },
+    "memq": {
+      "events": {"in": 301, "filtered": 302, "out": 303, "duration_in_millis": 3040},
+      "plugins": {"inputs": [], "codecs": [], "filters": [], "outputs": [
+        {"id": "o2", "name": "stdout", "events": {"in": 311, "out": 312}}
+      ]},
+      "reloads": {"successes": 321, "failures": 322},
+      "queue": {"type": "memory", "events_count": 9999, "queue_size_in_bytes": 9999, "max_queue_size_in_bytes": 9999}
+    },
+    "broken": {
+      "events": null, "flow": null,
+      "plugins": {"inputs": [], "codecs": [], "filters": [], "outputs": []},
+      "reloads": {"successes": 0, "failures": 1, "last_error": {"message": "syntax error"}},
+      "queue": null
+    }
+  }
+}

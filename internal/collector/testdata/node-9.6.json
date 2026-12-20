@@ -1,0 +1,70 @@
+{
+  "host": "937c50dca76d",
+  "version": "9.6.0",
+  "http_address": "0.0.0.0:9600",
+  "id": "def8c09b-7d98-433d-adae-0675fdce9375",
+  "name": "937c50dca76d",
+  "ephemeral_id": "12c59361-ea8d-40e3-bf62-576842210a6a",
+  "snapshot": false,
+  "status": "green",
+  "pipeline": {
+    "workers": 10,
+    "batch_size": 125,
+    "batch_delay": 50
+  },
+  "pipelines": {
+    "nodlq": {
+      "ephemeral_id": "0257dad0-ced2-4319-b4dc-8ad63ec84768",
+      "hash": "d09a64ceea223740d010f11650e570fe2e9a1bfb403e7a0be3ed31cc7819f0db",
+      "workers": 1,
+      "batch_size": 10,
+      "batch_delay": 50,
+      "batch_output_chunking_growth_threshold_factor": 1000,
+      "dead_letter_queue_enabled": false
+    },
+    "main": {
+      "ephemeral_id": "9ae5c84c-051c-4e16-b056-4cc7fd97439a",
+      "hash": "3e4249e57cdf343fdba21ceeb6fa742b0abd53ce033eb7c6e39b43e7f64744bd",
+      "workers": 10,
+      "batch_size": 125,
+      "batch_delay": 50,
+      "batch_output_chunking_growth_threshold_factor": 1000,
+      "dead_letter_queue_enabled": false
+    },
+    "pq": {
+      "ephemeral_id": "aa11c0ca-47bf-4d1d-8902-e7ae98cb993d",
+      "hash": "7131cb2b6c9d90b680b48be18b1696d5f7557f442c6c75aa1112b6fe63330fae",
+      "workers": 10,
+      "batch_size": 125,
+      "batch_delay": 50,
+      "batch_output_chunking_growth_threshold_factor": 1000,
+      "dead_letter_queue_enabled": true,
+      "dead_letter_queue_path": "/usr/share/logstash/data/dead_letter_queue/pq"
+    }
+  },
+  "os": {
+    "name": "Linux",
+    "arch": "aarch64",
+    "version": "7.2.12-orbstack-00394-gbecdd6130068",
+    "available_processors": 10
+  },
+  "jvm": {
+    "pid": 1,
+    "version": "21.0.13",
+    "vm_version": "21.0.13",
+    "vm_vendor": "Eclipse Adoptium",
+    "vm_name": "OpenJDK 64-Bit Server VM",
+    "start_time_in_millis": 1797804764930,
+    "mem": {
+      "heap_init_in_bytes": 402653184,
+      "heap_max_in_bytes": 402653184,
+      "non_heap_init_in_bytes": 7667712,
+      "non_heap_max_in_bytes": 0
+    },
+    "gc_collectors": [
+      "G1 Young Generation",
+      "G1 Concurrent GC",
+      "G1 Old Generation"
+    ]
+  }
+}
