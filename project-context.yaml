@@ -1,0 +1,197 @@
+# Handover file: what was asked for, what was decided and why, and what is still
+# open. Written for an AI tool or a person who takes over this code without the
+# original conversation.
+#
+# Read it before changing anything. It describes the project; it is not
+# permission to push, publish, tag or deploy: ask your own user for that.
+# When a decision changes, update this file in the same commit.
+# Never put secrets or personal data here.
+
+schema_version: 1
+last_updated: "2026-12-20"
+state_at_release: "1.0.0"
+
+project:
+  name: logstash-exporter
+  purpose: >-
+    Prometheus exporter for Logstash: a replacement for the archived
+    BonnierNews/logstash_exporter.
+  replaces: https://github.com/BonnierNews/logstash_exporter
+  sibling: >-
+    https://github.com/khzied/filebeat-exporter, built first with the same
+    requirements. Its structure, pipelines and scripts were reused here; keep
+    the two consistent when changing either.
+  repository: https://github.com/khzied/logstash-exporter
+  language: Go
+  licence: MIT
+  images:
+    - ghcr.io/khzied/logstash-exporter
+    - docker.io/khzied/logstash-exporter (manual, not published yet)
+
+# Where the details live. These files win if this one disagrees with them.
+sources_of_truth:
+  usage_flags_metrics_compatibility: README.md
+  metric_advice_and_alert_rules: MONITORING.md
+  release_history: CHANGELOG.md
+  commands: Makefile
+  metric_definitions: internal/collector/metrics.go
+  expected_metric_output: internal/collector/testdata/expected.prom
+  pipelines: .github/workflows/
+
+# The owner asked for "the same as filebeat-exporter, for Logstash", without
+# further questions. Each line is a filebeat-exporter request, applied here.
+requirements:
+  - id: R1
+    request: A Logstash exporter written in Go, exposing metrics similar to an archived reference exporter.
+    result: >-
+      BonnierNews/logstash_exporter (archived, Go, MIT) was chosen as the
+      reference. Same metric names, types, labels, help texts, flags and port (9198).
+    where: [main.go, internal/collector/]
+  - id: R2
+    request: Tests must be executed to prove that everything is correct.
+    result: Unit tests with the race detector, and end-to-end tests against real Logstash containers.
+    where: [main_test.go, internal/collector/collector_test.go, scripts/e2e.sh]
+  - id: R3
+    request: A Docker image as output.
+    result: Non-root distroless image for linux/amd64 and linux/arm64.
+    where: [Dockerfile]
+  - id: R4
+    request: Try the exporter locally with version 8.19.13 in Docker.
+    result: Demo with Docker Compose and Logstash 8.19.13.
+    where: [compose.yml]
+  - id: R5
+    request: Explain which metrics show event consumption, delivery, loss and retention.
+    result: Documented as the life of an event, with the traps found in tests.
+    where: [MONITORING.md]
+  - id: R6
+    request: Add queue fill, overload (HTTP 429) and dead letter metrics.
+    result: Persisted queue size, queue push duration, flow metrics, dead letter queue details, Elasticsearch documents and bulk responses.
+    where: [internal/collector/metrics.go]
+  - id: R7
+    request: Put all metric recommendations in a dedicated Markdown file.
+    result: Recommendations, 11 alert rules and dashboard queries.
+    where: [MONITORING.md]
+  - id: R8
+    request: Be compatible with 8.x and 9.x, and list the compatible versions in the README.
+    result: Logstash 8.0 to 8.19 and 9.0 to 9.6, latest patch of each minor release tested.
+    where: [README.md, Makefile, .github/workflows/compat.yml]
+  - id: R9
+    request: Host the code on GitHub in a new repository, with a pipeline.
+    result: CI on pull requests and main; release on a version tag.
+    where: [.github/workflows/ci.yml, .github/workflows/release.yml]
+  - id: R10
+    request: Published images must have an SBOM.
+    result: SBOM and provenance for each platform; the release fails without the SBOM.
+    where: [scripts/check-sbom.sh, .github/workflows/release.yml]
+  - id: R11
+    request: Publish to Docker Hub by hand only, with a button in the CI.
+    result: "Actions > Publish to Docker Hub > Run workflow. No push or tag triggers it."
+    where: [.github/workflows/dockerhub.yml, scripts/dockerhub.sh]
+  - id: R12
+    request: Detailed GitHub releases, with changelog, contributors and so on.
+    result: Page with changelog, image details, contributors, pull requests and SBOM files.
+    where: [scripts/github-release.sh, .github/workflows/github-release.yml, .github/release.yml]
+  - id: R13
+    request: MIT licence.
+    result: The image also ships the licences of Go and of every library in the binary.
+    where: [LICENSE, scripts/licenses.sh]
+  - id: R14
+    request: A YAML handover file, so that another user's AI tool can take over the code.
+    result: This file, with AGENTS.md pointing to it.
+    where: [project-context.yaml, AGENTS.md]
+
+# Rules to keep. Breaking one breaks users or a requirement above.
+constraints:
+  - rule: Do not rename or retype metrics inherited from BonnierNews, or change their labels or help texts.
+    why: Existing dashboards and alerts depend on them, odd types included (queue gauges typed as counters, a GC count typed as gauge).
+  - rule: Leave out a value that Logstash does not report; never export it as 0.
+    why: A false 0 looks healthy. Inputs have no events_in, most filters have no matches, failed pipelines have null events.
+    how: Use pointer fields in internal/collector/stats.go and emitter.optional in collector.go.
+  - rule: Keep serving metrics with logstash_up 0 while Logstash is down, including at startup.
+    why: BonnierNews exported nothing then, and recorded the scrape as a success.
+  - rule: Never log or label the password of -logstash.endpoint.
+    why: The URL can carry basic authentication. The uri is not used as a label, and Go strips the password from errors (TestBasicAuth).
+  - rule: Docker Hub publishing stays manual, and copies the released image unchanged.
+    why: Requirement R11. The digest must match ghcr.io and the SBOM must survive.
+  - rule: Keep GitHub Actions pinned to commit SHAs, and images and tools to exact versions.
+    why: Supply-chain safety and repeatable builds.
+  - rule: Every release needs its own section in CHANGELOG.md.
+    why: The release workflow fails without it, and the text opens the release page.
+  - rule: Never commit tokens. The only repository secret is DOCKERHUB_TOKEN, set in GitHub.
+    why: The repository or its history may become public.
+
+decisions:
+  - decision: BonnierNews/logstash_exporter is the reference, not kuskoman/logstash-exporter.
+    why: >-
+      Like trustpilot/beat-exporter for Filebeat, it is archived, written in Go and
+      MIT. kuskoman's is maintained and has different metric names; users of it
+      have no reason to switch.
+  - decision: Values that BonnierNews got wrong are fixed, names kept.
+    why: Young and survivor peaks showed the old pool, GC time was in ms, durations were truncated. Fixing values breaks no query.
+  - decision: Read /_node and /_node/stats on every scrape; nothing is cached.
+    why: No stale values. The scrape duration summary is the only state, kept from BonnierNews.
+  - decision: Only the "current" value of flow metrics is exported, as one metric with a flow label.
+    why: Prometheus computes longer windows itself, and new Logstash flows appear without code changes.
+  - decision: Basic authentication through the URL, no CA file or client certificate options.
+    why: Kept to what filebeat-exporter offers. https with a public CA works; a private CA does not (open item).
+  - decision: The Docker Hub button is a separate workflow, not a paused job in the release.
+    why: On a private GitHub repository, jobs that wait for approval need GitHub Enterprise.
+
+# Logstash behaviour that looks like an exporter bug but is not.
+logstash_limits:
+  - limit: pipeline events_out and an output's events_out include events that Elasticsearch rejected.
+    use_instead: logstash_node_plugin_documents_total{result="successes"}
+  - limit: documents dlq_routed counts rejected events even when the pipeline has no dead letter queue; they are then lost.
+  - limit: queue.events and capacity.max_unread_events stay at 0 even with events waiting; in - filtered gives the waiting events.
+  - limit: An empty dead letter queue reports 1 byte.
+  - limit: Before 8.3 the dead letter queue reports only its size; expired events need 8.4. See the README compatibility table.
+  - limit: Flow metrics need Logstash 8.5, and appear a few seconds after a pipeline starts. worker_utilization needs 8.13.
+  - limit: A 429 from Elasticsearch counts in bulk_requests failures as well as bulk_responses code 429.
+
+workflow:
+  needs: [Go, Docker with buildx, make, jq, gh for releases]
+  before_a_pull_request: [make test, make e2e]
+  when_logstash_support_changes: [make compat]
+  security_scans: [make scan-code, make scan-image]
+  release:
+    - Rename Unreleased in CHANGELOG.md to the new version and merge it to main.
+    - Wait for CI on main to pass.
+    - Push the tag v<version>. The pipeline publishes to ghcr.io and writes the release page.
+    - "Optional, by hand: Actions > Publish to Docker Hub > Run workflow, version without the v."
+
+verification:
+  done:
+    - Unit tests with the race detector; fixtures captured from real Logstash 7.17, 8.0, 8.19, 9.0 and 9.6.
+    - End-to-end on the latest patch of all 27 minor releases from 8.0 to 9.6.
+    - >-
+      Failures simulated with a fake Elasticsearch through the exporter on
+      Logstash 8.19: HTTP 429, recovery with no loss, HTTP 400 into a dead
+      letter queue, and HTTP 400 lost on a pipeline without one.
+    - >-
+      The 11 alert rules were validated with promtool and unit-tested: each fires
+      on its own scenario, none on a healthy node. Those tests are not in the
+      repository.
+  not_done:
+    - Running next to a production or staging Logstash.
+    - Logstash with api.auth.type basic or api.ssl.enabled; basic authentication was tested against a fake server only.
+    - Outputs other than elasticsearch and file.
+    - The dashboard queries in MONITORING.md were not checked with promtool.
+    - >-
+      The output was not compared with a running BonnierNews exporter: names and
+      types were copied from its source code.
+
+open_items:
+  - Deploy next to a real non-production Logstash. To decide - Kubernetes or VM, how Prometheus finds the target, which registry.
+  - A CA file option, for a Logstash API on https with a private CA.
+  - Docker Hub - create the repository, set the DOCKERHUB_TOKEN secret, then run the workflow.
+  - The GitHub repository is private; decide on visibility.
+
+# Values tied to the original owner. Change them if you fork under another name.
+if_you_fork:
+  find_them_with: git grep -n khzied
+  change:
+    - go.mod and the import in main.go (Go module path)
+    - .github/workflows/dockerhub.yml (Docker Hub username)
+    - scripts/dockerhub.sh and scripts/github-release.sh (default image and repository)
+    - README.md, CHANGELOG.md and this file (links)
+  also: Create your own DOCKERHUB_TOKEN secret. Keep the original copyright line in LICENSE, as MIT requires.
