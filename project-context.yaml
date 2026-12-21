@@ -119,8 +119,8 @@ constraints:
     why: Same as filebeat-exporter. A tag is created only on a tested main commit, and a release can be finished by running the workflow again.
   - rule: Every release needs its own section in CHANGELOG.md.
     why: The release workflow fails without it, and the text opens the release page.
-  - rule: Never commit tokens. The only repository secret is DOCKERHUB_TOKEN, set in GitHub.
-    why: The repository or its history may become public.
+  - rule: Never commit tokens. The only secret is DOCKERHUB_TOKEN, in the environment dockerhub, which only main can use.
+    why: The repository is public. In a plain repository secret, a workflow edited on any branch could read the token.
 
 decisions:
   - decision: BonnierNews/logstash_exporter is the reference, not kuskoman/logstash-exporter.

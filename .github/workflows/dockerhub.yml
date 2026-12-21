@@ -1,5 +1,6 @@
 # Copies a released image from ghcr.io to Docker Hub, by hand only.
-# Needs the repository secret DOCKERHUB_TOKEN (Docker Hub access token, read and write).
+# Needs the secret DOCKERHUB_TOKEN (Docker Hub access token, read and write) in the
+# environment dockerhub, which only the main branch can use.
 name: Publish to Docker Hub
 on:
   workflow_dispatch:
@@ -13,6 +14,7 @@ permissions:
 jobs:
   copy:
     runs-on: ubuntu-24.04
+    environment: dockerhub
     timeout-minutes: 10
     permissions:
       contents: read

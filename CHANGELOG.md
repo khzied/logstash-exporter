@@ -8,6 +8,7 @@ a release without one fails before anything is published. Versions follow
 
 ### Added
 
+- A security policy, `SECURITY.md`, with private vulnerability reporting.
 - Dependabot updates for the Go modules, the GitHub Actions and the base images.
 
 ### Changed
@@ -16,6 +17,8 @@ a release without one fails before anything is published. Versions follow
   identical.
 - Releases are started from the Release workflow, which creates the version
   tag itself. Tags are no longer pushed by hand.
+- The Docker Hub workflow reads its token from the `dockerhub` environment,
+  which only `main` can use.
 
 ## [1.0.0] - 2026-12-20
 
