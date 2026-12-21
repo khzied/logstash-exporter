@@ -156,8 +156,9 @@ the same version.
 
 Publishing is always manual, and copies the released image unchanged. In
 GitHub, open Actions, then **Publish to Docker Hub**, then **Run workflow**, and
-enter the version without the `v`. It needs a Docker Hub access token in the
-repository secret `DOCKERHUB_TOKEN`. From a terminal:
+enter the version without the `v`. Run it from `main`: it reads a Docker Hub
+access token from the secret `DOCKERHUB_TOKEN` of the environment `dockerhub`,
+which only `main` can use. From a terminal:
 
 ```
 gh workflow run dockerhub.yml -f version=1.0.0
@@ -179,6 +180,10 @@ docker buildx imagetools inspect ghcr.io/khzied/logstash-exporter:1.0.0 --format
 
 To copy the image to another registry, use a tool that keeps the whole index,
 such as `crane copy`: `docker pull` and `docker push` can drop the SBOM.
+
+## Security
+
+Report a vulnerability privately, as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
