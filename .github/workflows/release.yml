@@ -1,44 +1,89 @@
-# Publishes ghcr.io/<owner>/logstash-exporter when a tag such as v1.0.0 is pushed.
+# Releases a version, by hand: checks the changelog, runs CI, creates the tag
+# v<version> on the main commit, publishes ghcr.io/<owner>/logstash-exporter
+# and writes the GitHub release page. Nobody pushes tags: this workflow
+# creates them. It can be run again for the same version and commit, to
+# finish a release that failed half way.
 name: Release
 on:
-  push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+    inputs:
+      version: {type: string, required: true, description: "Version to release, without v, e.g. 1.0.1"}
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - name: Check the version, the branch, the changelog and existing tags
+        run: |
+          [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::'$VERSION' is not a version such as 1.0.3"; exit 1; }
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "::error::Run the release from main, not $GITHUB_REF"; exit 1; }
+          ./scripts/changelog.sh "$VERSION" >/dev/null
+          if existing=$(git rev-parse -q --verify "refs/tags/v$VERSION^{commit}"); then
+            [ "$existing" = "$GITHUB_SHA" ] || { echo "::error::v$VERSION already exists on another commit ($existing)"; exit 1; }
+            echo "v$VERSION already points to this commit: finishing that release"
+          fi
+        env:
+          VERSION: ${{ inputs.version }}
+
   ci:
+    needs: check
     uses: ./.github/workflows/ci.yml
 
-  image:
+  tag:
     needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create the tag on the tested commit
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION exists already"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA" >/dev/null
+            echo "created v$VERSION on $GITHUB_SHA"
+          fi
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+
+  image:
+    needs: tag
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
       packages: write
-    outputs:
-      version: ${{ steps.meta.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
-      - name: Check that the changelog covers this version
-        run: ./scripts/changelog.sh "${GITHUB_REF_NAME#v}"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      # v1.2.3 gives 1.2.3, 1.2 and latest; a pre-release gives only its own tag.
+      # 1.2.3 gives 1.2.3, 1.2 and latest; a pre-release gives only its own tag.
       - id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ghcr.io/${{ github.repository }}
+          flavor: latest=false
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{version}},value=v${{ inputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=v${{ inputs.version }}
+            type=raw,value=latest,enable=${{ !contains(inputs.version, '-') }}
       - id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -50,7 +95,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            VERSION=${{ steps.meta.outputs.version }}
+            VERSION=${{ inputs.version }}
             REVISION=${{ github.sha }}
       - name: Check that the published image has an SBOM
         run: ./scripts/check-sbom.sh "ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}"
@@ -62,4 +107,4 @@ jobs:
       packages: read
     uses: ./.github/workflows/github-release.yml
     with:
-      version: ${{ needs.image.outputs.version }}
+      version: ${{ inputs.version }}
