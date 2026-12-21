@@ -1,10 +1,21 @@
 # Changelog
 
 Each release needs a section here: its text opens the GitHub release notes, and
-a version tag without one fails before anything is published. Versions follow
+a release without one fails before anything is published. Versions follow
 [semantic versioning](https://semver.org).
 
 ## [Unreleased]
+
+### Added
+
+- Dependabot updates for the Go modules, the GitHub Actions and the base images.
+
+### Changed
+
+- The base images are pinned by digest, so two builds of the same commit are
+  identical.
+- Releases are started from the Release workflow, which creates the version
+  tag itself. Tags are no longer pushed by hand.
 
 ## [1.0.0] - 2026-12-20
 

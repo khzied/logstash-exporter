@@ -139,14 +139,18 @@ not, create one first: `docker buildx create --use`.
 | Workflow | Runs | Does |
 |---|---|---|
 | CI | push to `main`, pull requests | unit tests, and end-to-end on Logstash 8.19 and 9.6 |
-| Release | tag such as `v1.0.0` | CI, then publishes `ghcr.io/khzied/logstash-exporter` for amd64 and arm64, with an SBOM and provenance, and writes the GitHub release page |
+| Release | by hand, with a version | checks the changelog, runs CI, creates the tag `v<version>`, publishes `ghcr.io/khzied/logstash-exporter` for amd64 and arm64 with an SBOM and provenance, and writes the GitHub release page |
 | GitHub release page | by Release, or by hand | creates or refreshes the page of one version |
 | Publish to Docker Hub | by hand | copies a released image to `docker.io/khzied/logstash-exporter` |
 | Security scan | weekly, or by hand | `make scan-code scan-image` |
 | Logstash compatibility | by hand | `make compat` |
 
 To release, rename the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md) to
-the new version, merge that, then push the tag `v<version>`.
+the new version and merge that. Then open Actions, then **Release**, then
+**Run workflow** on `main`, and enter the version without the `v`; or run
+`gh workflow run release.yml -f version=<version>`. The workflow creates the
+tag: never push tags yourself. If a release fails half way, run it again with
+the same version.
 
 ### Docker Hub
 
